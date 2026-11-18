@@ -1,4 +1,4 @@
-# Chrom API Client
+# Chromosomal Instability QCML API Client
 
 This directory contains a standalone command-line client for starting and
 monitoring QCML classification and regression jobs.
