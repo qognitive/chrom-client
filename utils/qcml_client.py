@@ -21,18 +21,6 @@ class ClientError(RuntimeError):
     """An expected client or API error."""
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Run a chromosomal-instability training job."
-    )
-    parser.add_argument(
-        "task",
-        choices=TASK_ENDPOINTS,
-        help="training task to run",
-    )
-    return parser.parse_args()
-
-
 def require_environment() -> tuple[str, str, str]:
     load_dotenv(Path.cwd() / ".env")
 
@@ -137,16 +125,3 @@ def run_job(task: str) -> None:
                 f"Job ended with HTTP {response.status_code} " f"and status {status!r}"
             )
 
-
-def main() -> int:
-    args = parse_args()
-    try:
-        run_job(args.task)
-    except (ClientError, httpx.HTTPError) as exc:
-        print(f"Error: {exc}", file=sys.stderr)
-        return 1
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

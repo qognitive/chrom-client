@@ -1,7 +1,6 @@
-# Chromosomal Instability QCML API Client
+# QCML Chromosomal Instability 
 
-This directory contains a standalone command-line client for starting and
-monitoring QCML classification and regression jobs.
+This project contains scripts to obtain results for QCML and benchmark models corresponding to the under-review Chromosomal Instability Paper from Qognitive.
 
 ## Installation
 
@@ -13,37 +12,30 @@ Requirements:
 Use this directory as the project root:
 
 ```bash
-cd chrom_client
+cd chrom-client
 uv sync
 ```
 
-## Environment setup
+## Environment Setup
 
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and input your credentials:
-
-```dotenv
-CHROM_API_KEY=wk-...
-CHROM_API_SECRET=ws-...
-```
+The required API keys are already set up for you in `.env`. 
 
 ## Usage
 
-Start a classification job and print progress events until it completes:
+### Benchmarks
+
+Run the benchmark models for classification or regression tasks with their respective scripts:
 
 ```bash
-uv run main.py classification
+uv run classification_benchmark.py
+uv run regression_benchmark.py
 ```
 
-Start a regression job:
+Use the built in API client for QCML to launch classification or regression jobs:
 
 ```bash
-uv run main.py regression
+uv run classification_qcml.py
+uv run regression_qcml.py
 ```
 
 The client prints each progress event as JSON and prints the final evaluation

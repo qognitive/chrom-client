@@ -7,4 +7,10 @@ requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
     "python-dotenv>=1.2.4",
+    # For benchmarks
+    "catboost>=1.2.10",
+    "pandas>=3.0.6",
+    "scikit-learn>=1.9.1",
+    "tabpfn>=9.1.0",
+    "xgboost>=3.4.1",
 ]
