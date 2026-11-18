@@ -1,0 +1,10 @@
+[project]
+name = "chrom-client"
+version = "0.1.0"
+description = "API Client for the Chromosomal Instability API by Qognitive"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "python-dotenv>=1.2.4",
+]
