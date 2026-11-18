@@ -25,18 +25,12 @@ Copy the example environment file:
 cp .env.example .env
 ```
 
-Edit `.env` and provide the deployed API URL and Modal Proxy Token credentials:
+Edit `.env` and input your credentials:
 
 ```dotenv
-CHROM_API_URL=https://your-deployed-url.modal.run
 CHROM_API_KEY=wk-...
 CHROM_API_SECRET=ws-...
 ```
-
-The key and secret are the Proxy Token values created for the API environment.
-See the [web API authentication instructions](../app/README.md#authentication)
-for how to obtain and authorize them. The `.env` file is ignored by Git and
-must not be committed.
 
 ## Usage
 
