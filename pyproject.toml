@@ -14,3 +14,10 @@ dependencies = [
     "tabpfn>=9.1.0",
     "xgboost>=3.4.1",
 ]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["utils", "training_scripts"]

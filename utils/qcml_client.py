@@ -10,6 +10,7 @@ from urllib.parse import urljoin
 import httpx
 from dotenv import load_dotenv
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 POLL_INTERVAL_SECONDS = 3.0
 TASK_ENDPOINTS = {
     "classification": "/qcml_classification",
@@ -22,7 +23,7 @@ class ClientError(RuntimeError):
 
 
 def require_environment() -> tuple[str, str, str]:
-    load_dotenv(Path.cwd() / ".env")
+    load_dotenv(PROJECT_ROOT / ".env")
 
     names = ("CHROM_API_URL", "CHROM_API_KEY", "CHROM_API_SECRET")
     values = {name: os.environ.get(name, "").strip() for name in names}
